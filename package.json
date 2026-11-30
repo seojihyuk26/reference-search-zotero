@@ -1,0 +1,41 @@
+{
+  "name": "reference-search-zotero",
+  "version": "1.3.2",
+  "description": "Open PDF bibliography references on the web or add them to your Zotero library",
+  "main": "bootstrap.js",
+  "scripts": {
+    "build": "powershell -ExecutionPolicy Bypass -File .\\build.ps1",
+    "dev:build": "powershell -ExecutionPolicy Bypass -File .\\dev.ps1 build",
+    "dev:install": "powershell -ExecutionPolicy Bypass -File .\\dev.ps1 install",
+    "dev:clean": "powershell -ExecutionPolicy Bypass -File .\\dev.ps1 clean",
+    "dev:setup": "powershell -ExecutionPolicy Bypass -File .\\dev.ps1 dev",
+    "proxy:setup": "powershell -ExecutionPolicy Bypass -File .\\proxy.ps1 setup",
+    "proxy:status": "powershell -ExecutionPolicy Bypass -File .\\proxy.ps1 status",
+    "proxy:remove": "powershell -ExecutionPolicy Bypass -File .\\proxy.ps1 remove",
+    "debug:check": "powershell -ExecutionPolicy Bypass -File .\\debug.ps1 check",
+    "debug:logs": "powershell -ExecutionPolicy Bypass -File .\\debug.ps1 logs",
+    "debug:clean": "powershell -ExecutionPolicy Bypass -File .\\debug.ps1 clean",
+    "start": "powershell -ExecutionPolicy Bypass -File .\\quick.ps1 start",
+    "clean": "powershell -ExecutionPolicy Bypass -File .\\dev.ps1 clean"
+  },
+  "keywords": [
+    "zotero",
+    "plugin",
+    "reference",
+    "search",
+    "google-scholar",
+    "arxiv",
+    "academic"
+  ],
+  "author": "Jihyuk Seo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seojihyuk26/reference-search-zotero"
+  },
+  "engines": {
+    "zotero": ">=7.0.0"
+  },
+  "devDependencies": {},
+  "dependencies": {}
+}

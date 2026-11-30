@@ -1,0 +1,8 @@
+# Temporary build and extraction files
+temp_xpi/
+*.zip
+
+# Local development output
+*.log
+.DS_Store
+Thumbs.db

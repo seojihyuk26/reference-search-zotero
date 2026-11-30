@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Reference Search Settings</title>
+	<style type="text/css">
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			padding: 18px 20px;
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+			font-size: 13px;
+			color: #1f2937;
+			background: #f9fafb;
+		}
+		h2 {
+			margin: 0 0 4px 0;
+			font-size: 16px;
+			font-weight: 600;
+		}
+		.subtitle {
+			margin: 0 0 14px 0;
+			font-size: 12px;
+			color: #6b7280;
+		}
+		.card {
+			background: #ffffff;
+			border: 1px solid #e5e7eb;
+			border-radius: 6px;
+			padding: 12px 14px;
+			margin-bottom: 12px;
+		}
+		.card-title {
+			font-weight: 600;
+			font-size: 12px;
+			text-transform: uppercase;
+			letter-spacing: 0.03em;
+			color: #4b5563;
+			margin-bottom: 8px;
+		}
+		#engine-list {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			max-height: 165px;
+			overflow-y: auto;
+			border: 1px solid #e5e7eb;
+			border-radius: 4px;
+		}
+		.engine-row {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			padding: 7px 10px;
+			border-bottom: 1px solid #f3f4f6;
+		}
+		.engine-row:last-child { border-bottom: none; }
+		.engine-badge {
+			font-size: 10px;
+			font-weight: 600;
+			padding: 2px 6px;
+			border-radius: 3px;
+			background: #dbeafe;
+			color: #1d4ed8;
+			flex-shrink: 0;
+		}
+		.engine-name {
+			font-weight: 500;
+			min-width: 115px;
+			flex-shrink: 0;
+		}
+		.engine-url {
+			color: #6b7280;
+			font-size: 12px;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			flex: 1;
+		}
+		.form-row {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			margin-bottom: 8px;
+		}
+		.form-row label {
+			width: 52px;
+			font-weight: 500;
+			flex-shrink: 0;
+		}
+		.form-row input {
+			flex: 1;
+			padding: 6px 8px;
+			border: 1px solid #d1d5db;
+			border-radius: 4px;
+			font-size: 13px;
+		}
+		.form-row input:focus {
+			outline: none;
+			border-color: #2563eb;
+		}
+		button {
+			padding: 5px 12px;
+			border: 1px solid #d1d5db;
+			border-radius: 4px;
+			background: #ffffff;
+			color: #1f2937;
+			font-size: 12px;
+			cursor: pointer;
+		}
+		button:hover { background: #f3f4f6; }
+		button.primary {
+			background: #2563eb;
+			border-color: #2563eb;
+			color: #ffffff;
+		}
+		button.primary:hover { background: #1d4ed8; }
+		button.danger {
+			color: #dc2626;
+			border-color: #fecaca;
+			padding: 3px 8px;
+		}
+		button.danger:hover { background: #fef2f2; }
+		.actions-right {
+			display: flex;
+			justify-content: flex-end;
+			gap: 8px;
+		}
+		#status-msg {
+			font-size: 12px;
+			color: #dc2626;
+			min-height: 16px;
+			margin-top: 4px;
+		}
+	</style>
+	<script type="application/javascript">
+	//<![CDATA[
+		const Zotero = (window.arguments && window.arguments[0]) || (window.opener && window.opener.Zotero);
+
+		const DEFAULT_ENGINES = [
+			{ id: 'google-scholar', label: 'Google Scholar', url: 'https://scholar.google.com/scholar?q={query}' },
+			{ id: 'arxiv', label: 'arXiv', url: 'https://arxiv.org/search/?query={query}&searchtype=all' },
+			{ id: 'semantic-scholar', label: 'Semantic Scholar', url: 'https://www.semanticscholar.org/search?q={query}' }
+		];
+
+		function loadEngines() {
+			if (!Zotero || !Zotero.Prefs) return DEFAULT_ENGINES.slice();
+			const str = Zotero.Prefs.get('extensions.reference-search.engines');
+			let engines = [];
+			try {
+				if (str) engines = JSON.parse(str);
+			} catch (_) {}
+			return (engines && engines.length) ? engines : DEFAULT_ENGINES.slice();
+		}
+
+		function saveEngines(engines) {
+			if (!Zotero || !Zotero.Prefs) return;
+			Zotero.Prefs.set('extensions.reference-search.engines', JSON.stringify(engines));
+		}
+
+		function setStatus(msg, isOk) {
+			const el = document.getElementById('status-msg');
+			if (!el) return;
+			el.style.color = isOk ? '#16a34a' : '#dc2626';
+			el.textContent = msg || '';
+		}
+
+		function renderList() {
+			const list = document.getElementById('engine-list');
+			while (list.firstChild) list.removeChild(list.firstChild);
+
+			const engines = loadEngines();
+			engines.forEach((eng, index) => {
+				const li = document.createElement('li');
+				li.className = 'engine-row';
+
+				if (index === 0) {
+					const badge = document.createElement('span');
+					badge.className = 'engine-badge';
+					badge.textContent = 'Fallback';
+					li.appendChild(badge);
+				}
+
+				const nameEl = document.createElement('span');
+				nameEl.className = 'engine-name';
+				nameEl.textContent = eng.label;
+
+				const urlEl = document.createElement('span');
+				urlEl.className = 'engine-url';
+				urlEl.textContent = eng.url;
+				urlEl.title = eng.url;
+
+				const btn = document.createElement('button');
+				btn.type = 'button';
+				btn.className = 'danger';
+				btn.textContent = 'Remove';
+				btn.addEventListener('click', () => {
+					const current = loadEngines();
+					current.splice(index, 1);
+					saveEngines(current);
+					renderList();
+				});
+
+				li.appendChild(nameEl);
+				li.appendChild(urlEl);
+				li.appendChild(btn);
+				list.appendChild(li);
+			});
+		}
+
+		function addEngine() {
+			const nameInput = document.getElementById('input-name');
+			const urlInput = document.getElementById('input-url');
+			const name = (nameInput.value || '').trim();
+			const url = (urlInput.value || '').trim();
+
+			if (!name || !url) {
+				setStatus('Please enter both Name and URL template.', false);
+				return;
+			}
+			if (!url.includes('{query}')) {
+				setStatus('URL template must contain "{query}".', false);
+				return;
+			}
+
+			const engines = loadEngines();
+			engines.push({
+				id: 'custom-' + Date.now(),
+				label: name,
+				url: url
+			});
+			saveEngines(engines);
+
+			nameInput.value = '';
+			urlInput.value = '';
+			setStatus('Added "' + name + '".', true);
+			renderList();
+		}
+
+		function restoreDefaults() {
+			saveEngines(DEFAULT_ENGINES.slice());
+			setStatus('Restored default search engines.', true);
+			renderList();
+		}
+
+		window.addEventListener('DOMContentLoaded', () => {
+			document.getElementById('btn-add').addEventListener('click', addEngine);
+			document.getElementById('btn-restore').addEventListener('click', restoreDefaults);
+			document.getElementById('btn-close').addEventListener('click', () => window.close());
+			renderList();
+		});
+	//]]>
+	</script>
+</head>
+<body>
+	<h2>Reference Search Settings</h2>
+	<p class="subtitle">The first search engine in the list is used as the fallback when a paper URL cannot be resolved directly.</p>
+
+	<div class="card">
+		<div class="card-title">Search Engines</div>
+		<ul id="engine-list"></ul>
+	</div>
+
+	<div class="card">
+		<div class="card-title">Add New Engine</div>
+		<div class="form-row">
+			<label for="input-name">Name</label>
+			<input id="input-name" type="text" placeholder="e.g. Google Scholar" />
+		</div>
+		<div class="form-row">
+			<label for="input-url">URL</label>
+			<input id="input-url" type="text" placeholder="e.g. https://scholar.google.com/scholar?q={query}" />
+		</div>
+		<div class="actions-right">
+			<button id="btn-add" type="button" class="primary">Add Engine</button>
+		</div>
+		<div id="status-msg"></div>
+	</div>
+
+	<div class="actions-right">
+		<button id="btn-restore" type="button">Restore Defaults</button>
+		<button id="btn-close" type="button">Close</button>
+	</div>
+</body>
+</html>

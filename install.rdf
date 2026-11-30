@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<RDF xmlns="http://www.w3.org/1999/02/22-rdf-syntax-ns#" 
+     xmlns:em="http://www.mozilla.org/2004/em-rdf#">
+	<Description about="urn:mozilla:install-manifest">
+		<em:id>reference-search@zotero.org</em:id>
+		<em:name>Reference Search</em:name>
+		<em:version>1.3.2</em:version>
+		<em:description>Open PDF references on the web or add them to Zotero</em:description>
+		<em:creator>seojihyuk26</em:creator>
+		<em:homepageURL>https://github.com/seojihyuk26/reference-search-zotero</em:homepageURL>
+		<em:updateURL>https://raw.githubusercontent.com/seojihyuk26/reference-search-zotero/main/update.json</em:updateURL>
+		
+		<em:targetApplication>
+			<Description>
+				<em:id>zotero@chnm.gmu.edu</em:id>
+				<em:minVersion>7.0</em:minVersion>
+				<em:maxVersion>*</em:maxVersion>
+			</Description>
+		</em:targetApplication>
+		
+		<em:type>2</em:type>
+		<em:bootstrap>true</em:bootstrap>
+	</Description>
+</RDF>
