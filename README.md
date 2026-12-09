@@ -1,92 +1,46 @@
-# Reference Search for Zotero
+# Reference Search
 
-Lightweight Zotero 7–10 plugin for working directly with the **References / Bibliography** section inside PDFs.
+[![Zotero Plugins grade](https://zoteroplugins.org/badge/reference-search-zotero.svg)](https://zoteroplugins.org/p/reference-search-zotero)
+[![Listed in Zotero Chinese](https://zotero-chinese.com/badges/listed.svg)](https://zotero-chinese.com/plugins/)
 
-[Download the latest release](https://github.com/seojihyuk26/reference-search-zotero/releases/latest) · [Report an issue](https://github.com/seojihyuk26/reference-search-zotero/issues) · MIT licensed
+**Double-click any line in a PDF's References section to open it on the web. Right-click to add it to your Zotero library.**
 
-## Key Features
+![Workflow](assets/demo.gif)
 
-- **Double-click to Open on Web**: Double-click any reference entry in a PDF's References section to open its paper webpage directly (via embedded DOI / arXiv ID or Crossref match), falling back to Google Scholar (or your configured search engine) if no direct link is found.
-- **Right-click to Add to Zotero**: Right-click any reference entry in the References section to access **`Add Reference to Zotero`** and **`Open Reference on Web`** in Zotero's native PDF context menu — without interfering with normal text selection or highlighting.
-- **Duplicate Check & Collection Support**: Checks for existing DOIs in your library and adds newly imported items to the current paper's collection.
-- **Large Book Support**: Optimized for books and theses (up to 5,000 references) with lazy loading via PDF bookmarks / backwards tail scan and inverted-index matching.
-- **Configurable Fallback Search Engine**: Customize fallback search engines via `Tools` → `Reference Search Settings...`.
+Zotero 7.0-10.x | Needs a PDF with selectable text (scanned PDFs must be OCR-ed first) | No accounts, no analytics
 
-## Installation
+## Install (1 minute)
 
-**Requirements:** Zotero 7.0–10.x and a PDF with selectable text. Scanned PDFs must be OCR-processed first.
+1. Download `ReferenceSearch.xpi` from the [latest release](https://github.com/seojihyuk26/reference-search-zotero/releases/latest)
+2. In Zotero: **Tools -> Plugins**
+3. Drag the `.xpi` onto that window and confirm
 
-### Install the released XPI (recommended)
-1. Download [`ReferenceSearch.xpi`](https://github.com/seojihyuk26/reference-search-zotero/releases/latest/download/ReferenceSearch.xpi) from the latest release. Do not unzip it.
-2. In Zotero, open `Tools` → `Plugins`.
-3. Drag the downloaded `.xpi` file onto the Plugins window and confirm the installation. If your Zotero version shows a gear menu, you can instead choose `Install Plugin From File...` and select the file.
-4. Restart Zotero.
+That's it. Later updates arrive automatically through Zotero's auto-update.
 
-Future updates can be installed from the same release page. The plugin also checks [`update.json`](update.json) for updates.
+## Use
 
-### Method 2: Development Mode (Extension Proxy)
-```powershell
-git clone https://github.com/seojihyuk26/reference-search-zotero.git
-cd reference-search-zotero
-.\proxy.ps1 setup
-.\quick.ps1 start
-```
+1. Open a PDF in Zotero's built-in reader
+2. Jump to the **References / Bibliography** section
+3. **Double-click** a reference -> its paper opens on the web (DOI, arXiv, Crossref, or a fallback search engine)
+4. **Right-click** a reference -> **Add to Zotero library**
 
-## Usage
+## Settings
 
-1. Open a PDF paper in Zotero's built-in PDF reader and scroll to the **References / Bibliography** section at the end.
-2. **Double-click** any reference line to open the paper's webpage in your browser (DOI / arXiv / Crossref, or Google Scholar fallback).
-3. **Right-click** any reference line (or select a reference containing a DOI / arXiv ID) and click:
-   - **`Add Reference to Zotero`** to fetch metadata and import the paper directly into Zotero.
-   - **`Open Reference on Web`** to open the paper's webpage.
+**Tools -> Reference Search Settings...** - add, remove, or restore fallback search engines. The first engine in the list is used when no DOI/arXiv id is found; its URL template must contain `{query}`.
 
-### Configuration
-1. Go to `Tools` → `Reference Search Settings...`.
-2. Add, remove, or restore default fallback search engines (the first engine in the list is used for fallback searches; URL template must include `{query}`).
+## If nothing happens
 
-## Troubleshooting
+- Check the PDF has selectable text: scanned/image-only PDFs need OCR first
+- Matches are guessed from the reference text (title/DOI/arXiv), so confirm imported metadata before trusting it
 
-- **Nothing happens when I click a reference:** Make sure the PDF has selectable text and that you are in its References/Bibliography section. OCR is required for scanned pages.
-- **The wrong paper opens:** Automatic bibliography matching is not always exact. Use the DOI or arXiv link when one is printed in the reference, and verify the opened page before importing.
-- **A reference cannot be added:** The reference may not have enough metadata for DOI/arXiv import or a confident Crossref match. Use `Open Reference on Web` and Zotero Connector as a fallback.
-- **The plugin does not load:** Confirm that your Zotero version is 7.0–10.x, restart Zotero, and check `Help` → `Debug Output Logging` for `[Reference Search]` messages.
+## What it talks to
 
-Please [open an issue](https://github.com/seojihyuk26/reference-search-zotero/issues/new) with your Zotero version, plugin version, a sample citation, and (if possible) a link to the PDF. Do not attach private PDFs or library data.
-
-## Privacy and network access
-
-Reference Search has no analytics, tracking, account system, or developer-operated server. It works locally until you ask it to resolve, open, or import a reference.
-
-- References without a DOI or arXiv identifier may be sent as a bibliographic query to the public **Crossref API**.
-- Opening a paper or fallback search sends the identifier or search query to the relevant website or your configured search engine.
-- Adding an item uses Zotero's translators and may contact DOI, arXiv, Crossref, or publisher services to retrieve public metadata.
-
-No PDF file or Zotero library is uploaded by this plugin. External services have their own privacy policies.
-
-## Limitations
-
-- Citation layout and metadata quality vary; always verify automatic matches and imported metadata.
-- Text extraction is required, so image-only PDFs need OCR first.
-- Very large bibliographies may take longer to scan depending on the PDF and computer.
-
-## Development
-
-### Requirements
-- Zotero 7.0 – 10.x
-- PowerShell (Windows)
-
-### Commands
-```powershell
-# Setup Proxy
-.\proxy.ps1 setup
-
-# Start Zotero (Purge Cache)
-.\quick.ps1 start
-
-# Build XPI
-.\build.ps1
-```
+Nothing, unless you click a reference. Then only: doi.org, arxiv.org, api.crossref.org, or your chosen search engine.
 
 ## License
 
-Copyright (c) 2026 Jihyuk Seo. Released under the [MIT License](LICENSE).
+MIT (c) 2026 Jihyuk Seo - see [LICENSE](LICENSE)
+
+## Development
+
+Windows + PowerShell. `.\proxy.ps1 setup` then `.\quick.ps1 start`; build the XPI with `.\build.ps1`.
